@@ -129,7 +129,7 @@
 }
 
 .shell-tabbed .fab {
-  bottom: calc(96px + env(safe-area-inset-bottom));
+  bottom: calc(var(--tabbar-height) + 16px + env(safe-area-inset-bottom));
 }
 
 .fab:disabled {
@@ -195,13 +195,13 @@
 
 /* ---------- Snackbar ---------- */
 
-/* 16px above whatever sits below: the screen edge, the 80px tab bar, and a 56px FAB when one shows. */
+/* 16px above whatever sits below: the screen edge, the tab bar, and a 56px FAB when one shows. */
 .shell:has(.fab) .snackbar {
   bottom: calc(88px + env(safe-area-inset-bottom));
 }
 
 .shell-tabbed:has(.fab) .snackbar {
-  bottom: calc(168px + env(safe-area-inset-bottom));
+  bottom: calc(var(--tabbar-height) + 88px + env(safe-area-inset-bottom));
 }
 
 .fab svg {
@@ -1278,11 +1278,18 @@ tr.rest .cell {
 
 @media (min-width: 600px) {
 
+  /* The FAB sits at the top of the rail (8px down, 56px tall) and the destinations start 40px
+     below it. Kept on screens without a FAB too, so the destinations don't move between screens. */
+  .shell-tabbed .tabbar {
+    padding-top: calc(env(safe-area-inset-top) + 104px);
+  }
+
+  /* Centred in the 96px rail; from 1200px that lines it up with the expanded rail's 20px inset. */
   .shell-tabbed .fab {
     top: calc(env(safe-area-inset-top) + 8px);
     right: auto;
     bottom: auto;
-    left: calc(12px + env(safe-area-inset-left));
+    left: calc(20px + env(safe-area-inset-left));
     width: 56px;
     padding: 0;
     box-shadow: none;
@@ -1299,7 +1306,7 @@ tr.rest .cell {
 
   /* The tab bar is a rail on the left and its FAB sits at the top of it, so nothing is below. */
   .shell-tabbed:has(.fab) .snackbar {
-    left: calc(96px + env(safe-area-inset-left));
+    left: calc(112px + env(safe-area-inset-left));
     bottom: calc(16px + env(safe-area-inset-bottom));
   }
 }
@@ -1445,7 +1452,7 @@ tr.rest .cell {
   /* The list fills the left segment, and the divider starts at the fold. */
   .screen-split .list-detail.split {
     grid-template-columns:
-      calc(env(viewport-segment-right 0 0) - env(viewport-segment-left 0 0) - 80px - max(16px, env(safe-area-inset-left)))
+      calc(env(viewport-segment-right 0 0) - env(viewport-segment-left 0 0) - 96px - max(16px, env(safe-area-inset-left)))
       max(48px, calc(env(viewport-segment-left 1 0) - env(viewport-segment-right 0 0)))
       minmax(0, 1fr);
   }
