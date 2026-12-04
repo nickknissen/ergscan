@@ -8,7 +8,7 @@ import type { ReviewSession } from './useReviewSession';
 import type { useScan } from './useScan';
 
 /** Where a report goes: a new issue on the project's GitHub, with a template that asks for the file. */
-export const REPORT_ISSUE_URL = 'https://github.com/nickknissen/ergscan/issues/new?template=wrong-reading.md';
+export const REPORT_ISSUE_URL = 'https://github.com/nickknissen/n-ergsnap/issues/new?template=wrong-reading.md';
 
 /**
  * Reporting a wrong reading: the photos the open workout was read from, the text read from each,
