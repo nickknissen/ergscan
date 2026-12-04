@@ -31,9 +31,9 @@ The tables use four scores:
 
 Added 2026-11-26, after R2 to R4. ErgScan now reads with PP-OCRv6 tiny
 wherever the browser has WebAssembly SIMD, and with Tesseract elsewhere
-([#69](https://github.com/nickknissen/ergscan/pull/69)). The prototype for
+([#69](https://github.com/nickknissen/n-ergsnap/pull/69)). The prototype for
 R2 and R3 is kept on the branch `prototype/pp-ocrv6`. R4 went into the parser
-([#67](https://github.com/nickknissen/ergscan/pull/67)).
+([#67](https://github.com/nickknissen/n-ergsnap/pull/67)).
 
 `npm run eval` on the 75 photos, with the parser after R4:
 
@@ -75,7 +75,7 @@ Decisions:
 
 Still open: an iPhone, for Safari's memory limit on a tab and the speed of
 chips older than the A14
-([#65](https://github.com/nickknissen/ergscan/issues/65)). R5 to R7 stand as
+([#65](https://github.com/nickknissen/n-ergsnap/issues/65)). R5 to R7 stand as
 written.
 
 ## Summary

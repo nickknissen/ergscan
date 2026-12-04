@@ -23,10 +23,10 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/nickknissen/ergscan.git",
+    "url": "git+https://github.com/nickknissen/n-ergsnap.git",
     "directory": "mcp"
   },
-  "homepage": "https://github.com/nickknissen/ergscan/blob/main/docs/mcp.md",
+  "homepage": "https://github.com/nickknissen/n-ergsnap/blob/main/docs/mcp.md",
   "keywords": [
     "mcp",
     "concept2",

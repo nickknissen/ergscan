@@ -1,7 +1,7 @@
 # n:ergsnap MCP server
 
 Lets an AI agent, such as Claude Code, read the rowing workouts you saved in
-[n:ergsnap](https://github.com/nickknissen/ergscan) and synced with
+[n:ergsnap](https://github.com/nickknissen/n-ergsnap) and synced with
 private sync.
 
 It links to your history like a new phone or tablet, downloads the encrypted
@@ -28,5 +28,5 @@ Tools, both read-only:
 
 To remove access, run `npx -y @nickknissen/n-ergsnap-mcp unlink`.
 
-See the [full documentation](https://github.com/nickknissen/ergscan/blob/main/docs/mcp.md).
+See the [full documentation](https://github.com/nickknissen/n-ergsnap/blob/main/docs/mcp.md).
 Requires Node.js 20.19 or later.
