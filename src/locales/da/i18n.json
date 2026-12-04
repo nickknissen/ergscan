@@ -332,6 +332,11 @@
       "title": "Vil du rydde alle data?",
       "body": "Alle gemte træninger bliver slettet, og indstillingerne nulstilles. Det kan ikke fortrydes, så eksportér din historik først, hvis du vil beholde en kopi.",
       "confirm": "Ryd"
+    },
+    "report": {
+      "title": "Vil du rapportere en forkert aflæsning?",
+      "body": "n:ergsnap laver en fil med billedet, den genkendte tekst og værdierne i tabellen, som du kan sende, så aflæsningen kan blive bedre. Ret tabellen først. Billedets placering fjernes, og træningens navn, noter og puls fra uret kommer ikke med.",
+      "confirm": "Lav rapport"
     }
   },
   "update": {
@@ -351,6 +356,13 @@
     "unreadable": "Filen kunne ikke læses som en aktivitet fra et ur. Vælg FIT-filen eller ZIP-filen fra Eksportér original i Garmin Connect.",
     "noHeartRate": "Optagelsen indeholder ingen puls.",
     "tooShort": "Optagelsen fra uret dækker under halvdelen af træningen, så den kan ikke afstemmes med splittene."
+  },
+  "report": {
+    "menu": "Rapportér forkert aflæsning",
+    "fileType": "n:ergsnap-rapport",
+    "ready": "Rapporten er lavet. Vedhæft den til et nyt issue på GitHub, så aflæsningen kan blive bedre.",
+    "newIssue": "Nyt issue",
+    "failed": "Rapporten kunne ikke laves."
   },
   "feelings": {
     "1": "Udmattet",

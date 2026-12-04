@@ -2,7 +2,7 @@ import { computed, ref, shallowRef, watch, type Ref } from 'vue';
 import { fitFileName } from '../core/dates';
 import { isExportable, type Workout } from '../core/workout';
 import { downloadUrlData } from '../ui/imageInput';
-import { saveFile } from '../ui/saveFile';
+import { saveFile, shareFile } from '../ui/saveFile';
 
 type FitModule = typeof import('../core/fitExport');
 
@@ -43,16 +43,7 @@ export function useFitExport(options: { workout: Ref<Workout | null>; invalidCel
   }
 
   async function share() {
-    const file = fitFile();
-    if (!navigator.canShare({ files: [file] })) {
-      await download();
-      return;
-    }
-    try {
-      await navigator.share({ files: [file], title: file.name });
-    } catch (error) {
-      if (!(error instanceof DOMException && error.name === 'AbortError')) await download();
-    }
+    if ((await shareFile(fitFile())) === 'unsupported') await download();
   }
 
   return { savedAs, canExport, canShare, download, share, dragFit };

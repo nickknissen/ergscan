@@ -2,7 +2,8 @@ import { computed, ref, shallowRef } from 'vue';
 import { startTimeFor } from '../core/dates';
 import type { ParsedScan } from '../core/pm5Parser';
 import { mergeScans, rowsMissing, withAddedRows } from '../core/scanMerge';
-import { newWorkout } from '../core/workout';
+import { newWorkout, type Workout } from '../core/workout';
+import type { OcrEngine } from '../ocr/engine';
 import type { ScanOutcome } from '../ocr/firstParsed';
 import { scanFailure } from '../ocr/scanFailure';
 import { buzz } from '../ui/haptics';
@@ -10,9 +11,26 @@ import { pickImage } from '../ui/imageInput';
 import type { Navigation } from './useNavigation';
 import type { ReviewSession } from './useReviewSession';
 
+/** A photo read into the open workout, and how: kept to report a wrong reading. */
+export interface ScanSource {
+  image: Blob;
+  framed: boolean;
+  engine: OcrEngine;
+  text: string;
+}
+
+/**
+ * The total and laps as rows of their own: the review table edits its rows in place, and an edit must not
+ * change `scanSoFar`, which later photos are merged into and a report of a wrong reading compares against.
+ */
+function copyLaps({ summary, rows }: Pick<Workout, 'summary' | 'rows'>): Pick<Workout, 'summary' | 'rows'> {
+  return { summary: { ...summary }, rows: rows.map((row) => ({ ...row })) };
+}
+
 /**
  * Turning photos into a workout: reading an image, opening the camera, and adding the rows of a
- * second photo to the open workout when the first did not show them all (`moreRows`).
+ * second photo to the open workout when the first did not show them all (`moreRows`). `sources`
+ * are the photos read into the open workout, and `scanSoFar` what they were read as.
  */
 export function useScan(options: {
   nav: Navigation;
@@ -24,6 +42,7 @@ export function useScan(options: {
   const { workout, extraColumn, photoUrls, rawText, notice, computedSummary } = review;
 
   const scanSoFar = shallowRef<ParsedScan | null>(null);
+  const sources = shallowRef<ScanSource[]>([]);
   let addingRows = false;
   const progressText = ref('');
   const progress = ref<number | null>(null);
@@ -32,6 +51,7 @@ export function useScan(options: {
 
   review.onClear(() => {
     scanSoFar.value = null;
+    sources.value = [];
     addingRows = false;
   });
 
@@ -72,7 +92,7 @@ export function useScan(options: {
     progressText.value = t('scan.loading');
     progress.value = null;
     const { scanImage } = await import('../ocr/scan');
-    return scanImage(
+    const outcome = await scanImage(
       image,
       (status, value) => {
         const recognizing = status === 'recognizing text';
@@ -81,6 +101,8 @@ export function useScan(options: {
       },
       framed,
     );
+    sources.value = [...sources.value, { image, framed, engine: outcome.engine, text: outcome.text }];
+    return outcome;
   }
 
   async function addRowsFrom(image: Blob, framed: boolean, previous: ParsedScan) {
@@ -91,7 +113,7 @@ export function useScan(options: {
       rawText.value = [rawText.value, outcome.text].filter(Boolean).join('\n\n');
       if (outcome.scan && workout.value) {
         const merged = mergeScans(previous, outcome.scan);
-        workout.value = { ...workout.value, ...withAddedRows(workout.value, previous, merged) };
+        workout.value = { ...workout.value, ...copyLaps(withAddedRows(workout.value, previous, merged)) };
         extraColumn.value ??= merged.extraColumn;
         scanSoFar.value = merged;
       } else {
@@ -122,7 +144,7 @@ export function useScan(options: {
         scanSoFar.value = scan;
         const elapsedDs = scan.rows.length > 0 ? scan.rows.reduce((a, r) => a + (r.durationDs ?? 0), 0) : (scan.summary.durationDs ?? 0);
         const startTime = startTimeFor(scan.date, photoTime, elapsedDs);
-        workout.value = { ...newWorkout(), startTime, splitDistance: scan.splitDistance, dragFactor: scan.dragFactor, summary: scan.summary, rows: scan.rows };
+        workout.value = { ...newWorkout(), startTime, splitDistance: scan.splitDistance, dragFactor: scan.dragFactor, ...copyLaps(scan) };
         extraColumn.value = scan.extraColumn;
         computedSummary.value = !scan.summaryFromScreen;
       } else {
@@ -156,6 +178,8 @@ export function useScan(options: {
   }
 
   return {
+    scanSoFar,
+    sources,
     progress,
     progressText,
     cameraSupported,

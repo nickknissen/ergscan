@@ -332,6 +332,11 @@
       "title": "Clear all data?",
       "body": "All saved workouts will be deleted and settings reset. This can't be undone, so export your history first to keep a copy.",
       "confirm": "Clear"
+    },
+    "report": {
+      "title": "Report a wrong reading?",
+      "body": "n:ergsnap makes a file with the photo, the text it recognized and the values in the table, for you to send so the reading can be improved. Correct the table first. The photo's location is removed, and the workout's name, notes and watch heart rate are left out.",
+      "confirm": "Make report"
     }
   },
   "update": {
@@ -351,6 +356,13 @@
     "unreadable": "That file couldn't be read as a watch activity. Pick the FIT file, or the ZIP from Export Original in Garmin Connect.",
     "noHeartRate": "That recording has no heart rate in it.",
     "tooShort": "The watch recording covers less than half of this workout, so it can't be matched to the splits."
+  },
+  "report": {
+    "menu": "Report wrong reading",
+    "fileType": "n:ergsnap report",
+    "ready": "Report made. Attach it to a new issue on GitHub so the reading can be improved.",
+    "newIssue": "New issue",
+    "failed": "The report couldn't be made."
   },
   "feelings": {
     "1": "Weary",

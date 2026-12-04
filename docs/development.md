@@ -59,6 +59,28 @@ Useful flags, passed after `--`:
 | `--dump` | Tesseract: write the preprocessed images to `eval-results/images/` |
 | `--label <name>` | Add a label to the saved result file name |
 
+### From a report of a wrong reading
+
+A report (`n-ergsnap-report-….zip`, attached to an issue made from the
+*Wrong reading* template) holds each photo in scan order as `photo-1.jpg`,
+`photo-2.jpg`, … with its location removed and otherwise byte for byte as the
+app read it, and `report.json`:
+
+| Field | What it is |
+| --- | --- |
+| `photos[]` | Each photo's file, the engine that read it (`ppocr` or `tesseract`), whether it was `framed` in the app's camera, and the OCR `text` |
+| `read` | What the photos were read as, in the test data's workout shape plus each row's `split`, `watts` and `calories`; null when no table was found |
+| `table` | The review table when the report was made: what the screen shows, if the person corrected it |
+| `differences[]` | Every field `table` changed from `read`, such as `laps[2].time` |
+
+To make it a test image, copy the photo into `testdata/` under a descriptive
+name, and write its JSON as the others are: `workout` from `table` (drop the
+`split`, `watts`, `calories`, `dragFactor` and `lastColumn` keys the test data
+doesn't use, and add `type` and `complete`), and `screen`, `screenRect`,
+`capture` and `notes` from the photo. Reports from several photos also need a
+file in `testdata/multi/`. `npm run eval -- --only <name>` then shows the
+misread, with `--framed` when the photo was taken in the app's camera.
+
 ## Project layout
 
 | Path | Purpose |

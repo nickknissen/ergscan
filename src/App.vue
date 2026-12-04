@@ -20,6 +20,7 @@ import { useImageInput } from './composables/useImageInput';
 import { useNavigation } from './composables/useNavigation';
 import { useReviewSession } from './composables/useReviewSession';
 import { useScan } from './composables/useScan';
+import { useScanReport } from './composables/useScanReport';
 import { useUpdatePrompt } from './composables/useUpdatePrompt';
 import { useWatchHeartRate } from './composables/useWatchHeartRate';
 import { entryDateLabel } from './core/dates';
@@ -109,6 +110,7 @@ const {
   onImage,
 } = scan;
 const photoUrl = computed(() => photoUrls.value.at(-1) ?? null);
+const { canReport, report } = useScanReport({ scan, review, confirmDialog, t });
 
 const watchInput = useTemplateRef<HTMLInputElement>('watchInput');
 const { watchMessage, readingWatch, onWatchFile } = useWatchHeartRate({ review, t, locale });
@@ -231,6 +233,7 @@ const overflowItems = computed(() => [
   { id: 'watch', label: t('watch.add'), icon: 'monitor_heart' as const },
   ...(saved.value && canShare.value ? [{ id: 'download', label: t('export.download'), icon: 'download' as const }] : []),
   { id: 'print', label: t('review.print'), icon: 'print' as const },
+  ...(canReport.value ? [{ id: 'report', label: t('report.menu'), icon: 'flag' as const }] : []),
 ]);
 
 function onReviewMenu(id: string) {
@@ -239,6 +242,7 @@ function onReviewMenu(id: string) {
   else if (id === 'watch') watchInput.value?.click();
   else if (id === 'download') void download();
   else if (id === 'print') window.print();
+  else if (id === 'report') void report();
 }
 
 const largeWindow = useMediaQuery('(min-width: 1200px)');
