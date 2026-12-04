@@ -15,6 +15,7 @@ import {
   loadTheme,
   MAX_HR_KEY,
   maxHeartRate,
+  moveOldKeys,
   parseWholeNumber,
   saveAccent,
   saveHeartRate,
@@ -128,15 +129,45 @@ describe('heart rate', () => {
 });
 
 describe('clearAppData', () => {
-  it('removes every ErgScan key and leaves other keys alone', () => {
+  it('removes every app key and leaves other keys alone', () => {
     const storage = memoryStorage({
-      'ergscan.history': '[]',
-      'ergscan.guideSeen': '1',
+      'n-ergsnap.history': '[]',
+      'n-ergsnap.guideSeen': '1',
       [THEME_KEY]: 'dark',
       'other.app': 'keep',
     });
     clearAppData(storage);
     expect([...storage.data.keys()]).toEqual(['other.app']);
+  });
+});
+
+describe('moveOldKeys', () => {
+  it('moves the keys stored under the old name and leaves other keys alone', () => {
+    const storage = memoryStorage({
+      'ergscan.theme': 'dark',
+      'ergscan.maxHr': '190',
+      'ergscan.draft': '{"workout":1}',
+      'other.app': 'keep',
+    });
+    moveOldKeys(storage);
+    expect(Object.fromEntries(storage.data)).toEqual({
+      [THEME_KEY]: 'dark',
+      [MAX_HR_KEY]: '190',
+      'n-ergsnap.draft': '{"workout":1}',
+      'other.app': 'keep',
+    });
+  });
+
+  it('keeps a value already stored under the new key', () => {
+    const storage = memoryStorage({ 'ergscan.theme': 'dark', [THEME_KEY]: 'light' });
+    moveOldKeys(storage);
+    expect(Object.fromEntries(storage.data)).toEqual({ [THEME_KEY]: 'light' });
+  });
+
+  it('does nothing the second time', () => {
+    const storage = memoryStorage({ [THEME_KEY]: 'dark' });
+    moveOldKeys(storage);
+    expect(Object.fromEntries(storage.data)).toEqual({ [THEME_KEY]: 'dark' });
   });
 });
 

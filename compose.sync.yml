@@ -4,7 +4,7 @@ services:
       context: .
       target: web-sync
       args:
-        VITE_ERGSCAN_SYNC: "true"
+        VITE_N_ERGSNAP_SYNC: "true"
     ports:
       - "127.0.0.1:8080:80"
     depends_on:
@@ -14,8 +14,8 @@ services:
       context: .
       dockerfile: server/Dockerfile
     environment:
-      ERGSCAN_SYNC_HOST: "0.0.0.0"
-      ERGSCAN_SYNC_DB: /data/history.sqlite
+      N_ERGSNAP_SYNC_HOST: "0.0.0.0"
+      N_ERGSNAP_SYNC_DB: /data/history.sqlite
     volumes:
       - sync-data:/data
 

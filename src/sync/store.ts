@@ -29,14 +29,84 @@ export function workouts(state: HistoryState): SavedWorkout[] {
     .sort((a, b) => b.workout.startTime.getTime() - a.workout.startTime.getTime());
 }
 
+/** The state with sync turned off, keeping every workout, edits not yet uploaded included. */
+function unlinked(state: HistoryState): HistoryState {
+  const records = workouts(state).map(({ revision, ...entry }) => ({ id: entry.id, revision, entry }));
+  return { ...initialState(), migrated: true, snapshot: { ...emptySnapshot(), records } };
+}
+
+const DATABASE = 'n-ergsnap';
+/**
+ * The database under the app's old name, ErgScan. Opening the history moves it over once; remove
+ * this, with moveOldKeys, once every device has run it.
+ */
+const OLD_DATABASE = 'ergscan';
+
+/** The old database's history, or null when there is no old database. Never creates one. */
+function readOldDatabase(): Promise<{ state: HistoryState | undefined } | null> {
+  return new Promise((resolve, reject) => {
+    const request = indexedDB.open(OLD_DATABASE);
+    let missing = false;
+    request.onupgradeneeded = () => {
+      missing = true;
+      request.transaction?.abort();
+    };
+    request.onerror = (event) => {
+      if (!missing) return reject(request.error);
+      event.preventDefault();
+      resolve(null);
+    };
+    request.onsuccess = () => {
+      const database = request.result;
+      if (!database.objectStoreNames.contains('history')) {
+        database.close();
+        resolve({ state: undefined });
+        return;
+      }
+      const read = database.transaction('history', 'readonly').objectStore('history').get('state');
+      read.onsuccess = () => {
+        database.close();
+        resolve({ state: read.result as HistoryState | undefined });
+      };
+      read.onerror = () => {
+        database.close();
+        reject(read.error);
+      };
+    };
+  });
+}
+
+/** Stores `state` unless the new database already has a history, as after a move cut short. */
+function keepUnlessPresent(database: IDBDatabase, state: HistoryState): Promise<void> {
+  return new Promise((resolve, reject) => {
+    const transaction = database.transaction('history', 'readwrite');
+    const store = transaction.objectStore('history');
+    const count = store.count('state');
+    count.onsuccess = () => {
+      if (count.result === 0) store.put(state, 'state');
+    };
+    transaction.oncomplete = () => resolve();
+    transaction.onabort = () => reject(transaction.error);
+  });
+}
+
+function deleteOldDatabase(): Promise<void> {
+  return new Promise((resolve) => {
+    const request = indexedDB.deleteDatabase(OLD_DATABASE);
+    // Blocked: a tab on an older build has it open, closes it on versionchange, and the delete then
+    // finishes on its own. Failed: the history is already moved, so the next start tries again.
+    request.onsuccess = request.onerror = request.onblocked = () => resolve();
+  });
+}
+
 export function historyStore(storage: Storage | null) {
   let connection: Promise<IDBDatabase> | undefined;
-  const channel = typeof BroadcastChannel === 'undefined' ? null : new BroadcastChannel('ergscan-history');
+  const channel = typeof BroadcastChannel === 'undefined' ? null : new BroadcastChannel('n-ergsnap-history');
   const listeners = new Set<() => void>();
 
-  function open(): Promise<IDBDatabase> {
-    connection ??= new Promise<IDBDatabase>((resolve, reject) => {
-      const request = indexedDB.open('ergscan', 1);
+  function openDatabase(): Promise<IDBDatabase> {
+    return new Promise<IDBDatabase>((resolve, reject) => {
+      const request = indexedDB.open(DATABASE, 1);
       request.onupgradeneeded = () => request.result.createObjectStore('history');
       request.onsuccess = () => {
         const database = request.result;
@@ -47,7 +117,30 @@ export function historyStore(storage: Storage | null) {
         resolve(database);
       };
       request.onerror = () => reject(request.error);
-    }).catch((error) => {
+    });
+  }
+
+  /**
+   * Opens the history, first moving it from the old database. A device that synced comes over
+   * unlinked: the vault was encrypted with the old name's keys, so sync starts over with a new one.
+   */
+  async function openMoved(): Promise<IDBDatabase> {
+    const old = await readOldDatabase();
+    const database = await openDatabase();
+    if (old) {
+      try {
+        if (old.state) await keepUnlessPresent(database, old.state.device ? unlinked(old.state) : old.state);
+      } catch (error) {
+        database.close();
+        throw error;
+      }
+      await deleteOldDatabase();
+    }
+    return database;
+  }
+
+  function open(): Promise<IDBDatabase> {
+    connection ??= openMoved().catch((error) => {
       connection = undefined;
       throw error;
     });
@@ -174,8 +267,7 @@ export function historyStore(storage: Storage | null) {
     }),
     detach: (expectedToken?: string) => update((state) => {
       if (expectedToken && state.device?.token !== expectedToken) return;
-      const records = workouts(state).map(({ revision, ...entry }) => ({ id: entry.id, revision, entry }));
-      Object.assign(state, initialState(), { migrated: true, snapshot: { ...emptySnapshot(), records } });
+      Object.assign(state, unlinked(state));
     }),
     clear: () => update((state) => Object.assign(state, initialState(), { migrated: true })),
   };

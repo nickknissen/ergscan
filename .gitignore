@@ -20,7 +20,7 @@ eval-results/
 .DS_Store
 Thumbs.db
 
-/ergscan-sync.sqlite*
+/n-ergsnap-sync.sqlite*
 # Copied from the root LICENSE by npm run mcp:build
 /mcp/LICENSE
 *.tgz

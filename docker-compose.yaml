@@ -6,7 +6,7 @@ services:
       context: .
       target: web-sync
       args:
-        VITE_ERGSCAN_SYNC: "true"
+        VITE_N_ERGSNAP_SYNC: "true"
     expose:
       - "80"
     depends_on:
@@ -24,12 +24,12 @@ services:
       context: .
       dockerfile: server/Dockerfile
     environment:
-      ERGSCAN_SYNC_HOST: "0.0.0.0"
-      ERGSCAN_SYNC_DB: /data/history.sqlite
+      N_ERGSNAP_SYNC_HOST: "0.0.0.0"
+      N_ERGSNAP_SYNC_DB: /data/history.sqlite
       # Total snapshot bytes the server stores before refusing uploads; shown as a setting in Coolify.
-      ERGSCAN_SYNC_MAX_BYTES: ${ERGSCAN_SYNC_MAX_BYTES:-1073741824}
+      N_ERGSNAP_SYNC_MAX_BYTES: ${N_ERGSNAP_SYNC_MAX_BYTES:-1073741824}
     volumes:
-      - ergscan-sync-data:/data
+      - n-ergsnap-sync-data:/data
     healthcheck:
       # Unauthenticated requests get 401, which proves the API is answering.
       test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8787/api/sync/history').then(r=>process.exit(r.status===401?0:1),()=>process.exit(1))"]
@@ -40,4 +40,4 @@ services:
       start_interval: 1s
 
 volumes:
-  ergscan-sync-data:
+  n-ergsnap-sync-data:

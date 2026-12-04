@@ -64,7 +64,7 @@
 
 ## History and sync
 
-- Saved workouts are kept in the browser and work offline. ErgScan asks the
+- Saved workouts are kept in the browser and work offline. n:ergsnap asks the
   browser to keep them when storage runs low.
 - Export the whole history to a file from Settings, and restore it in any
   browser. Restoring adds the missing workouts and keeps the ones already

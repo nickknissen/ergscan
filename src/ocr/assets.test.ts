@@ -17,16 +17,16 @@ describe('ocrAssetPaths', () => {
 
 describe('ocrAssetUrl', () => {
   it('resolves under the app base path', () => {
-    expect(ocrAssetUrl('worker.min.js', '/ergscan/')).toBe(`http://localhost/ergscan/tesseract/${__OCR_VERSION__}/worker.min.js`);
+    expect(ocrAssetUrl('worker.min.js', '/n-ergsnap/')).toBe(`http://localhost/n-ergsnap/tesseract/${__OCR_VERSION__}/worker.min.js`);
   });
 });
 
 describe('ppocrAssets', () => {
   it('names the models by their hash under the app base path, so they can be cached for good', () => {
-    const assets = ppocrAssets('/ergscan/');
-    expect(assets.det).toMatch(/^http:\/\/localhost\/ergscan\/ppocr\/det-[0-9a-f]{8}\.onnx$/);
-    expect(assets.rec).toMatch(/^http:\/\/localhost\/ergscan\/ppocr\/rec-[0-9a-f]{8}\.onnx$/);
-    expect(assets.dict).toMatch(/^http:\/\/localhost\/ergscan\/ppocr\/rec-[0-9a-f]{8}\.dict\.json$/);
+    const assets = ppocrAssets('/n-ergsnap/');
+    expect(assets.det).toMatch(/^http:\/\/localhost\/n-ergsnap\/ppocr\/det-[0-9a-f]{8}\.onnx$/);
+    expect(assets.rec).toMatch(/^http:\/\/localhost\/n-ergsnap\/ppocr\/rec-[0-9a-f]{8}\.onnx$/);
+    expect(assets.dict).toMatch(/^http:\/\/localhost\/n-ergsnap\/ppocr\/rec-[0-9a-f]{8}\.dict\.json$/);
     expect(assets.wasm).toMatch(/ort-wasm-simd-threaded.*\.wasm$/);
   });
 });

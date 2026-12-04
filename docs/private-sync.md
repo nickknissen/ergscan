@@ -62,5 +62,5 @@ the app is open; the sync status in Settings shows any changes still waiting.
 If two devices edit the same workout before syncing, both versions are kept
 and the copy is marked in the history list.
 
-The server accepts encrypted history of up to 8 MiB. Past this limit, ErgScan
+The server accepts encrypted history of up to 8 MiB. Past this limit, n:ergsnap
 keeps saving locally and shows the pending sync state.

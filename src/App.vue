@@ -39,7 +39,7 @@ import SettingsView from './views/SettingsView.vue';
 
 const { t, locale } = useI18n();
 
-const syncEnabled = import.meta.env.DEV || import.meta.env.VITE_ERGSCAN_SYNC === 'true';
+const syncEnabled = import.meta.env.DEV || import.meta.env.VITE_N_ERGSNAP_SYNC === 'true';
 const nav = useNavigation({ syncEnabled });
 const { stage, guideMonitor, incomingPair, goTo, openGuide, closeGuide, pickMonitor, changeMonitor, discardWorkout, selectEntry, saveWorkout } =
   nav;

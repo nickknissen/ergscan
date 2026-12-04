@@ -11,7 +11,7 @@ export interface Draft extends HistoryEntry {
 
 export type DraftStorage = HistoryStorage & Pick<Storage, 'removeItem'>;
 
-export const DRAFT_KEY = 'ergscan.draft';
+export const DRAFT_KEY = 'n-ergsnap.draft';
 
 export function saveDraft(storage: DraftStorage, draft: Draft) {
   try {

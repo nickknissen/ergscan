@@ -6,7 +6,7 @@ window.SHOTS = {
   },
   "cameraFab": {
     "x": 272.75,
-    "y": 720
+    "y": 736
   },
   "scroll": 605,
   "shareFab": {

@@ -28,7 +28,7 @@ const MesgNum = {
   DEVELOPER_DATA_ID: 207,
 } as const;
 
-/** FIT has no standard drag factor field, so it travels as an ErgScan developer field on the session. */
+/** FIT has no standard drag factor field, so it travels as an n:ergsnap developer field on the session. */
 const DRAG_FACTOR_FIELD = {
   key: 0,
   developerDataId: {

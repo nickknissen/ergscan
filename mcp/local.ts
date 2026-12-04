@@ -15,14 +15,14 @@ import type { LoadHistory } from './server';
  * downloads the encrypted history and decrypts it here. The sync server never sees it in plain text.
  */
 export interface LinkedDevice {
-  /** Origin of the ErgScan deployment, e.g. "https://ergscan.example". */
+  /** Origin of the n:ergsnap deployment, e.g. "https://n-ergsnap.example". */
   server: string;
   device: Device;
 }
 
 export function devicePath(env: NodeJS.ProcessEnv = process.env): string {
-  if (env.ERGSCAN_MCP_DEVICE) return env.ERGSCAN_MCP_DEVICE;
-  return join(env.XDG_CONFIG_HOME || join(homedir(), '.config'), 'ergscan-mcp', 'device.json');
+  if (env.N_ERGSNAP_MCP_DEVICE) return env.N_ERGSNAP_MCP_DEVICE;
+  return join(env.XDG_CONFIG_HOME || join(homedir(), '.config'), 'n-ergsnap-mcp', 'device.json');
 }
 
 export async function readLinked(path: string): Promise<LinkedDevice | null> {
@@ -37,7 +37,7 @@ export async function readLinked(path: string): Promise<LinkedDevice | null> {
   const device = value.device;
   if (typeof value.server !== 'string' || !device ||
       !(['id', 'vault', 'token', 'key'] as const).every((field) => typeof device[field] === 'string')) {
-    throw new Error(`${path} is not an ErgScan device file. Delete it and run \`${COMMAND} link\` again.`);
+    throw new Error(`${path} is not an n:ergsnap device file. Delete it and run \`${COMMAND} link\` again.`);
   }
   return { server: value.server, device };
 }
@@ -59,7 +59,7 @@ export function serverOrigin(value: string): string {
   try {
     url = new URL(value);
   } catch {
-    throw new Error(`${value} is not an address, e.g. https://ergscan.example`);
+    throw new Error(`${value} is not an address, e.g. https://n-ergsnap.example`);
   }
   const local = ['localhost', '127.0.0.1', '[::1]'].includes(url.hostname);
   if (url.protocol !== 'https:' && !(url.protocol === 'http:' && local)) {
@@ -112,10 +112,10 @@ export function historyLoader({ server, device }: LinkedDevice): LoadHistory {
       downloaded = await downloadHistory(device, { origin: server, etag: cached?.etag });
     } catch (error) {
       if (error instanceof SyncError && error.status === 401) {
-        throw new Error(`This computer is no longer linked to ErgScan at ${server}. Run \`${COMMAND} link\` in a terminal to link it again.`);
+        throw new Error(`This computer is no longer linked to n:ergsnap at ${server}. Run \`${COMMAND} link\` in a terminal to link it again.`);
       }
-      if (error instanceof SyncError) throw new Error(`ErgScan at ${server} answered with status ${error.status}.`);
-      throw new Error(`Could not reach ErgScan at ${server}: ${error instanceof Error ? error.message : String(error)}`);
+      if (error instanceof SyncError) throw new Error(`n:ergsnap at ${server} answered with status ${error.status}.`);
+      throw new Error(`Could not reach n:ergsnap at ${server}: ${error instanceof Error ? error.message : String(error)}`);
     }
     if (downloaded) {
       const entries = downloaded.snapshot.records.flatMap(({ entry }) => entry ? [entry] : []);

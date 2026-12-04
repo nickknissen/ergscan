@@ -5,7 +5,7 @@ import type { ReviewSession } from './useReviewSession';
 
 export type Stage = 'guide' | 'capture' | 'history' | 'settings' | 'camera' | 'scanning' | 'review';
 
-const GUIDE_SEEN_KEY = 'ergscan.guideSeen';
+const GUIDE_SEEN_KEY = 'n-ergsnap.guideSeen';
 
 function guideSeen(): boolean {
   try {

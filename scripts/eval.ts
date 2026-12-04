@@ -62,7 +62,7 @@ const settings = { ...(args.framed ? PPOCR_FRAMED_SETTINGS : PPOCR_SETTINGS), ..
 async function tesseractReader(): Promise<Reader> {
   const worker = await createWorker('eng', OCR_ENGINE, {
     langPath: join(root, 'node_modules/@tesseract.js-data/eng/4.0.0_best_int'),
-    cachePath: join(root, 'node_modules/.cache/ergscan-eval'),
+    cachePath: join(root, 'node_modules/.cache/n-ergsnap-eval'),
     gzip: true,
   });
   await worker.setParameters(OCR_PARAMS);

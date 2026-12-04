@@ -43,7 +43,7 @@ try {
   await cdp('DOM.enable');
 
   await navigate(url);
-  await evaluate(cdp, `localStorage.setItem('ergscan.guideSeen', '1'); localStorage.setItem('ergscan.hideIntro', '1')`);
+  await evaluate(cdp, `localStorage.setItem('n-ergsnap.guideSeen', '1'); localStorage.setItem('n-ergsnap.hideIntro', '1')`);
   await navigate(url);
   await waitFor('.screen-capture .group');
   const cameraFab = await centre('.fab');
@@ -69,7 +69,7 @@ try {
       const a = cells[0].getBoundingClientRect(), b = cells.at(-1).getBoundingClientRect();
       return { x: a.left, y: a.top + scrollY, w: b.right - a.left, h: a.height };
     };
-    const header = document.querySelector('.editor .group-header:nth-of-type(2)');
+    const header = document.querySelector('.editor-splits .group-header');
     return {
       height: document.documentElement.scrollHeight,
       bar: document.querySelector('.navbar').getBoundingClientRect().height,

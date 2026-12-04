@@ -1,11 +1,11 @@
 {
-  "name": "@nickknissen/ergscan-mcp",
-  "version": "0.1.0",
-  "description": "MCP server that lets an AI agent read your ErgScan rowing workouts, decrypted on your own computer",
+  "name": "@nickknissen/n-ergsnap-mcp",
+  "version": "0.2.0",
+  "description": "MCP server that lets an AI agent read your n:ergsnap rowing workouts, decrypted on your own computer",
   "license": "MIT",
   "type": "module",
   "bin": {
-    "ergscan-mcp": "dist/ergscan-mcp.js"
+    "n-ergsnap-mcp": "dist/n-ergsnap-mcp.js"
   },
   "files": [
     "dist"
@@ -31,6 +31,7 @@
     "mcp",
     "concept2",
     "rowing",
-    "ergscan"
+    "ergscan",
+    "ergsnap"
   ]
 }

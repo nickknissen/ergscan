@@ -1,4 +1,4 @@
-export const CAMERA_KEY = 'ergscan.camera';
+export const CAMERA_KEY = 'n-ergsnap.camera';
 
 const RESOLUTION = { width: { ideal: 2560 }, height: { ideal: 1920 } };
 

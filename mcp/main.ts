@@ -8,11 +8,11 @@ import {
 } from './local';
 import { createMcpServer, type LoadHistory } from './server';
 
-const USAGE = `ErgScan MCP server ${VERSION}: lets an agent read your synced ErgScan workouts.
+const USAGE = `n:ergsnap MCP server ${VERSION}: lets an agent read your synced n:ergsnap workouts.
 The history is decrypted on this computer; the sync server only ever sees it encrypted.
 
 Usage:
-  ${COMMAND} link --server <https://your-ergscan>
+  ${COMMAND} link --server <https://your-n-ergsnap>
       Link this computer to your synced history
   ${COMMAND} unlink
       Remove this computer from your linked devices
@@ -20,7 +20,7 @@ Usage:
       Run the MCP server over stdio (for the agent)
 
 The device file is ${devicePath()}
-(set ERGSCAN_MCP_DEVICE to keep it elsewhere).`;
+(set N_ERGSNAP_MCP_DEVICE to keep it elsewhere).`;
 
 async function linkCommand(args: string[]) {
   const { values } = parseArgs({ args, options: { server: { type: 'string' } } });
@@ -30,7 +30,7 @@ async function linkCommand(args: string[]) {
     console.log(`Already linked to ${existing.server}. Run \`${COMMAND} unlink\` first to link again.`);
     return;
   }
-  if (!values.server) throw new Error(`Pass the address of your ErgScan deployment: ${COMMAND} link --server https://…`);
+  if (!values.server) throw new Error(`Pass the address of your n:ergsnap deployment: ${COMMAND} link --server https://…`);
   const server = serverOrigin(values.server);
 
   const controller = new AbortController();
@@ -39,7 +39,7 @@ async function linkCommand(args: string[]) {
     signal: controller.signal,
     onInvite: async (invite) => {
       const url = approvalUrl(server, invite);
-      console.log('On a device that already syncs, scan this code with the camera, or open ErgScan →');
+      console.log('On a device that already syncs, scan this code with the camera, or open n:ergsnap →');
       console.log('Settings → Private sync and paste the link below. Then choose Approve new device.\n');
       console.log(await QRCode.toString(url, { type: 'terminal', small: true }));
       console.log(url + '\n');
@@ -55,7 +55,7 @@ async function linkCommand(args: string[]) {
   const count = workouts.length === 1 ? '1 workout' : `${workouts.length} workouts`;
   console.log(`\nLinked. ${count} in your history. The key is saved in ${path}.`);
   console.log('Add the server to your agent, for example in Claude Code:');
-  console.log(`  claude mcp add ergscan -- ${COMMAND}`);
+  console.log(`  claude mcp add n-ergsnap --${COMMAND}`);
 }
 
 async function unlinkCommand() {
@@ -79,7 +79,7 @@ async function unlinkCommand() {
 async function serve() {
   const linked = await readLinked(devicePath());
   const load: LoadHistory = linked ? historyLoader(linked) : () => Promise.reject(new Error(
-    `ErgScan is not linked on this computer yet. Run \`${COMMAND} link --server https://…\` in a terminal first.`,
+    `n:ergsnap is not linked on this computer yet. Run \`${COMMAND} link --server https://…\` in a terminal first.`,
   ));
   const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
   await createMcpServer(load, timeZone, VERSION).connect(new StdioServerTransport());

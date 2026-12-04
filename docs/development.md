@@ -29,7 +29,7 @@ npm run sync:serve   # API on 127.0.0.1:8787
 npm run dev          # Vite proxies /api/sync/* to the API
 ```
 
-Set `ERGSCAN_SYNC_ORIGIN` to proxy to a server on another address, for
+Set `N_ERGSNAP_SYNC_ORIGIN` to proxy to a server on another address, for
 example when port 8787 is taken. The server's own settings are listed in
 [Self-hosting](self-hosting.md#sync-server-settings).
 
@@ -72,14 +72,28 @@ Useful flags, passed after `--`:
 | `src/composables/` | App state shared across screens: settings, and saved history with sync |
 | `src/components/` | Vue components: camera, review table, PM guide, sync settings, the history list's context menu |
 | `src/ui/` | Framework-free UI behavior: the app's icons, selection, shortcuts, transitions, layout |
-| `src/style.css` | ErgScan's own styles, on top of m3-vue's |
-| [`@nickknissen/m3-vue`](https://github.com/nickknissen/m3-vue) | Shared with garmin-dashboard: the Material 3 styles, `MdIcon`, `MdDialog`, `MdMenu`, `MdSelect`, `MdListDetail` (the resizable history list beside the open screen), ripples, menus, confirm dialogs and keyboard navigation. A new icon goes in `src/ui/icons.ts`. A tagged release is published to npm and reaches ErgScan as a Renovate PR, lockfile and all (`renovate.json`, m3-vue only) |
+| `src/style.css` | n:ergsnap's own styles, on top of m3-vue's |
+| [`@nickknissen/m3-vue`](https://github.com/nickknissen/m3-vue) | Shared with garmin-dashboard: the Material 3 styles, `MdIcon`, `MdDialog`, `MdMenu`, `MdSelect`, `MdListDetail` (the resizable history list beside the open screen), ripples, menus, confirm dialogs and keyboard navigation. A new icon goes in `src/ui/icons.ts`. A tagged release is published to npm and reaches the app as a Renovate PR, lockfile and all (`renovate.json`, m3-vue only) |
 | `src/locales/<lang>/i18n.json` | Translations; every locale must have the same keys |
 | `server/` | Sync API server, its storage check (`npm run sync:check`), its Dockerfile, the nginx rule and rate limits for sync deployments, and the test of the web image's nginx config (`nginx.conf`, `nginx-headers.conf` at the root) |
 | `mcp/` | Local MCP server: links as a device, decrypts the history and answers agents' tool calls (see [MCP](mcp.md)) |
 | `testdata/` | Labelled results-screen images for tests and `npm run eval` |
 | `scripts/` | Build helpers, the OCR evaluation script and the README animation |
 | `docs/` | This documentation |
+
+## The old name
+
+The app was called ErgScan until December 2026. Its name is written
+`n-ergsnap` where a colon can't go, as in keys, file names and packages, and
+`N_ERGSNAP_` in environment variables.
+
+Each device moves what it stored under the old name on its first start:
+`moveOldKeys` in `src/core/settings.ts` moves the `ergscan.` localStorage
+keys, and `src/sync/store.ts` moves the `ergscan` IndexedDB database. A device
+that synced comes over unlinked, with every workout kept: the sync keys and
+contexts carry the name, so sync starts over with a new vault. Remove both
+moves once every device has run them. History backups in the old
+`ergscan-history` format still restore.
 
 ## Adding a language
 

@@ -1,6 +1,6 @@
 {
   "app": {
-    "title": "ErgScan",
+    "title": "n:ergsnap",
     "tagline": "Scan dine Concept2 PM3/PM4/PM5-resultater og eksportér en FIT-fil"
   },
   "capture": {
@@ -42,7 +42,7 @@
         "logCardNote": "Sidder der et LogCard i monitoren, gemmes træningen på kortet i stedet: åbn LogCard Menu › List by Date › 🔍 fra velkomstskærmen."
       }
     },
-    "intro": "ErgScan læser resultattabellen med totalen og dine splits. Følg disse trin på monitoren, så det er den tabel, du fotograferer.",
+    "intro": "n:ergsnap læser resultattabellen med totalen og dine splits. Følg disse trin på monitoren, så det er den tabel, du fotograferer.",
     "setup": {
       "title": "Start en træning",
       "body": "Vælg en træning med fast distance eller fast tid, så resultatet bliver delt op i splits. Just Row virker også: begynd bare at ro fra hovedmenuen.",
@@ -213,12 +213,12 @@
     "export": "Eksportér historik",
     "exportDetail": "Ingen gemte træninger at eksportere | Gemmer din træning i en fil, du senere kan gendanne | Gemmer dine {count} træninger i en fil, du senere kan gendanne",
     "exported": "{name} er gemt. Opbevar den et sted uden for denne browser.",
-    "backupFileType": "ErgScan-historik",
+    "backupFileType": "n:ergsnap-historik",
     "restore": "Gendan fra fil",
     "restoreDetail": "Tilføjer træningerne fra en eksporteret fil. Træninger, der allerede er her, beholdes som de er",
     "restored": "Ingen træninger blev tilføjet. | 1 træning blev tilføjet. | {count} træninger blev tilføjet.",
     "restoreSkipped": "1 blev sprunget over, fordi den allerede er her eller er slettet. | {count} blev sprunget over, fordi de allerede er her eller er slettet.",
-    "restoreInvalid": "Filen er ikke en eksport af ErgScan-historik, eller den er beskadiget. Intet blev ændret.",
+    "restoreInvalid": "Filen er ikke en eksport af n:ergsnap-historik, eller den er beskadiget. Intet blev ændret.",
     "clear": "Ryd data",
     "clearDetail": "Ingen gemte træninger. Nulstiller tema, introduktion og puls og viser vejledningen igen | Sletter 1 gemt træning, nulstiller tema, introduktion og puls og viser vejledningen igen | Sletter {count} gemte træninger, nulstiller tema, introduktion og puls og viser vejledningen igen"
   },
@@ -261,7 +261,7 @@
     "inviteExpired": "Koden er udløbet. Opret en ny kode for at forbinde enheden.",
     "qrFailed": "Billedet indeholder ingen genkendelig QR-kode. Prøv igen, eller indsæt forbindelseskoden.",
     "needLinked": "Åbn koden på en enhed, hvor synkronisering allerede er slået til.",
-    "storageFailed": "ErgScan kunne ikke få adgang til træningslageret. Dine ugemte ændringer er stadig i redigeringen. Kontrollér browserens ledige plads, og prøv igen.",
+    "storageFailed": "n:ergsnap kunne ikke få adgang til træningslageret. Dine ugemte ændringer er stadig i redigeringen. Kontrollér browserens ledige plads, og prøv igen.",
     "conflict": "Kopi fra samtidig redigering",
     "deletedEdit": "Denne træning blev slettet på en anden enhed. Du kan stadig eksportere ændringerne fra redigeringen.",
     "pending": "1 ændring gemt på denne enhed | {count} ændringer gemt på denne enhed",
@@ -335,7 +335,7 @@
     }
   },
   "update": {
-    "available": "Der er en ny version af ErgScan.",
+    "available": "Der er en ny version af n:ergsnap.",
     "reload": "Genindlæs"
   },
   "drop": {

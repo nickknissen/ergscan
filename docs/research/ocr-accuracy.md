@@ -2,6 +2,8 @@
 
 [← Back to README](../../README.md)
 
+ErgScan, as this document calls the app, has since been renamed n:ergsnap.
+
 Researched 2026-11-25. This document answers one question: what would make
 ErgScan read a photo of the results screen more accurately, while everything
 still runs in the browser? It rests on two kinds of evidence:

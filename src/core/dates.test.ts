@@ -44,6 +44,6 @@ describe('entryDateLabel', () => {
 
 describe('fitFileName', () => {
   it('names the file after the local start time', () => {
-    expect(fitFileName(new Date(2026, 10, 16, 7, 5))).toBe('ergscan-20261116-0705.fit');
+    expect(fitFileName(new Date(2026, 10, 16, 7, 5))).toBe('n-ergsnap-20261116-0705.fit');
   });
 });

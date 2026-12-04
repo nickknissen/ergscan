@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
 const read = (path: string) => readFileSync(new URL(path, import.meta.url), 'utf8');
-const SECURITY_HEADERS = 'include /etc/nginx/snippets/ergscan-headers.conf;';
+const SECURITY_HEADERS = 'include /etc/nginx/snippets/n-ergsnap-headers.conf;';
 
 /** An nginx block: the text before its `{`, and its own directives with nested blocks left out. */
 type Block = { name: string; body: string };
@@ -68,13 +68,13 @@ describe('web nginx config', () => {
     }));
 
     expect(limited).toEqual(new Map([
-      ['location = /api/sync/vault', { zone: 'ergscan_sync_vault', burst: 2 }],
-      ['location = /api/sync/pair', { zone: 'ergscan_sync_access', burst: 10 }],
-      ['location = /api/sync/recover', { zone: 'ergscan_sync_access', burst: 10 }],
+      ['location = /api/sync/vault', { zone: 'n_ergsnap_sync_vault', burst: 2 }],
+      ['location = /api/sync/pair', { zone: 'n_ergsnap_sync_access', burst: 10 }],
+      ['location = /api/sync/recover', { zone: 'n_ergsnap_sync_access', burst: 10 }],
     ]));
     // nginx has no per-hour rate: one a minute is the slowest it can go.
-    expect(zones.get('ergscan_sync_vault')?.rate).toBe('1r/m');
-    expect(zones.get('ergscan_sync_access')?.rate).toBe('30r/m');
+    expect(zones.get('n_ergsnap_sync_vault')?.rate).toBe('1r/m');
+    expect(zones.get('n_ergsnap_sync_access')?.rate).toBe('30r/m');
     // Keyed on a map that is empty for anything but POST, so deleting a vault or reading history never counts.
     const key = /map \$request_method (\$\w+) \{([^}]*)\}/.exec(limits);
     expect(key?.[2]?.replace(/\s+/g, ' ').trim()).toBe('default ""; POST $binary_remote_addr;');

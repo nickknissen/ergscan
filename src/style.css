@@ -1,5 +1,5 @@
 /*
- * ErgScan's own styles. The shared Material 3 ones (tokens, shell, buttons, lists, banners,
+ * n:ergsnap's own styles. The shared Material 3 ones (tokens, shell, buttons, lists, banners,
  * snackbar, menus, dialog, navigation bar, print) are m3-vue's style.css, which main.ts imports
  * first. The sections here add to those of the same name there.
  */

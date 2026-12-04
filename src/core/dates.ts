@@ -31,5 +31,5 @@ export function entryDayLabel(start: Date, locale: string): string {
 }
 
 export function fitFileName(start: Date): string {
-  return `ergscan-${start.getFullYear()}${pad(start.getMonth() + 1)}${pad(start.getDate())}-${pad(start.getHours())}${pad(start.getMinutes())}.fit`;
+  return `n-ergsnap-${start.getFullYear()}${pad(start.getMonth() + 1)}${pad(start.getDate())}-${pad(start.getHours())}${pad(start.getMinutes())}.fit`;
 }

@@ -7,7 +7,7 @@ import en from './src/locales/en/i18n.json' with { type: 'json' };
 const versionOf = (pkg: string): string =>
   (JSON.parse(readFileSync(new URL(`./node_modules/${pkg}/package.json`, import.meta.url), 'utf8')) as { version: string }).version;
 
-const proxy = { '/api/sync': process.env.ERGSCAN_SYNC_ORIGIN ?? 'http://127.0.0.1:8787' };
+const proxy = { '/api/sync': process.env.N_ERGSNAP_SYNC_ORIGIN ?? 'http://127.0.0.1:8787' };
 
 export default defineConfig({
   // m3-vue ships its source (.vue, .ts, ?raw icons), so Vite compiles it like the app's own.
