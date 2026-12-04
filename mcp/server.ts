@@ -14,10 +14,10 @@ watts and strokeRate (strokes per minute) are averages, heartRate is the average
 workout's shape as the monitor shows it, like "2000m", "30:00" or "8x500m/3:30r"; name is the rower's own. \
 feeling runs from 1 (weary) to 5 (beaming). Fields the workout does not have are left out.`;
 
-/** The read-only ErgScan tools over the rower's saved workout history. */
+/** The read-only n:ergsnap tools over the rower's saved workout history. */
 export function createMcpServer(loadHistory: LoadHistory, timeZone: string, version = '0.0.0-dev'): McpServer {
-  const server = new McpServer({ name: 'ergscan', version }, {
-    instructions: 'Workouts the rower saved in ErgScan, read from photos of a Concept2 rowing machine ' +
+  const server = new McpServer({ name: 'n-ergsnap', version }, {
+    instructions: 'Workouts the rower saved in n:ergsnap, read from photos of a Concept2 rowing machine ' +
       `monitor (PM5/PM4). The time zone is ${timeZone}. Use list_workouts to find workouts and get_workout for ` +
       'the splits of one.',
   });

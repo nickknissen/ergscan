@@ -24,9 +24,9 @@ export function wholeNumberFromEnv(name: string, fallback: number, min: number):
   return value;
 }
 
-/** The total snapshot cap, `ERGSCAN_SYNC_MAX_BYTES`. */
-export const maxTotalBytesFromEnv = () => wholeNumberFromEnv('ERGSCAN_SYNC_MAX_BYTES', DEFAULT_MAX_TOTAL_BYTES, 1);
-export const databaseFromEnv = () => process.env.ERGSCAN_SYNC_DB ?? 'ergscan-sync.sqlite';
+/** The total snapshot cap, `N_ERGSNAP_SYNC_MAX_BYTES`. */
+export const maxTotalBytesFromEnv = () => wholeNumberFromEnv('N_ERGSNAP_SYNC_MAX_BYTES', DEFAULT_MAX_TOTAL_BYTES, 1);
+export const databaseFromEnv = () => process.env.N_ERGSNAP_SYNC_DB ?? 'n-ergsnap-sync.sqlite';
 
 /** Whether the module at `url` is the script node was started with. */
 export function isEntryPoint(url: string): boolean {
@@ -151,7 +151,7 @@ export function createSyncApp(filename: string, { maxBytes = DEFAULT_MAX_TOTAL_B
   });
   app.onError((error, context) => {
     if (error instanceof HTTPException) return context.body(null, error.status);
-    console.error('ErgScan sync request failed', error.name);
+    console.error('n:ergsnap sync request failed', error.name);
     return context.body(null, 500);
   });
 
@@ -316,11 +316,11 @@ export function createSyncApp(filename: string, { maxBytes = DEFAULT_MAX_TOTAL_B
 }
 
 if (isEntryPoint(import.meta.url)) {
-  const port = Number(process.env.ERGSCAN_SYNC_PORT ?? 8787);
-  const host = process.env.ERGSCAN_SYNC_HOST ?? '127.0.0.1';
+  const port = Number(process.env.N_ERGSNAP_SYNC_PORT ?? 8787);
+  const host = process.env.N_ERGSNAP_SYNC_HOST ?? '127.0.0.1';
   const app = createSyncApp(databaseFromEnv(), { maxBytes: maxTotalBytesFromEnv() });
   const server = serve({ fetch: app.fetch, port, hostname: host }, () => {
-    console.log(`ErgScan sync listening on ${host}:${port}`);
+    console.log(`n:ergsnap sync listening on ${host}:${port}`);
   });
   server.once('close', app.close);
 }

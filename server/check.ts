@@ -4,7 +4,7 @@ import { databaseFromEnv, isEntryPoint, maxTotalBytesFromEnv, openSyncDatabase, 
 const DAY = 24 * 60 * 60_000;
 
 export interface CheckOptions {
-  /** The server's total snapshot cap, `ERGSCAN_SYNC_MAX_BYTES`. */
+  /** The server's total snapshot cap, `N_ERGSNAP_SYNC_MAX_BYTES`. */
   maxBytes: number;
   /** Percent of the cap above which stored snapshots are reported. */
   usedPercent?: number;
@@ -50,11 +50,11 @@ if (isEntryPoint(import.meta.url)) {
   try {
     const filename = databaseFromEnv();
     // Opening a missing file would create an empty database and report all clear.
-    if (!existsSync(filename)) throw new Error(`No sync database at ${filename}; set ERGSCAN_SYNC_DB`);
+    if (!existsSync(filename)) throw new Error(`No sync database at ${filename}; set N_ERGSNAP_SYNC_DB`);
     const { problems, summary } = checkStorage(filename, {
       maxBytes: maxTotalBytesFromEnv(),
-      usedPercent: wholeNumberFromEnv('ERGSCAN_SYNC_CHECK_USED_PERCENT', 80, 1),
-      newVaults: wholeNumberFromEnv('ERGSCAN_SYNC_CHECK_NEW_VAULTS', 10, 0),
+      usedPercent: wholeNumberFromEnv('N_ERGSNAP_SYNC_CHECK_USED_PERCENT', 80, 1),
+      newVaults: wholeNumberFromEnv('N_ERGSNAP_SYNC_CHECK_NEW_VAULTS', 10, 0),
     });
     for (const problem of problems) console.error(problem);
     if (problems.length) process.exitCode = 1;

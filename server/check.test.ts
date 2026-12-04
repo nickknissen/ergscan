@@ -14,7 +14,7 @@ const HOUR = 60 * 60_000;
 let directory: string;
 let database: string;
 beforeEach(() => {
-  directory = mkdtempSync(join(tmpdir(), 'ergscan-check-'));
+  directory = mkdtempSync(join(tmpdir(), 'n-ergsnap-check-'));
   database = join(directory, 'sync.sqlite');
 });
 afterEach(() => rmSync(directory, { recursive: true, force: true }));

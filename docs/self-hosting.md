@@ -2,7 +2,7 @@
 
 [← Back to README](../README.md)
 
-ErgScan is a static web app. It runs on any web server, with an optional
+n:ergsnap is a static web app. It runs on any web server, with an optional
 sync server for [private sync](private-sync.md).
 
 ## Without sync
@@ -11,8 +11,8 @@ The `Dockerfile` builds the app without sync and serves it with nginx on
 port 80:
 
 ```sh
-docker build -t ergscan .
-docker run -p 8080:80 ergscan
+docker build -t n-ergsnap .
+docker run -p 8080:80 n-ergsnap
 ```
 
 Serve it over HTTPS in production: browsers only allow the camera, offline
@@ -23,7 +23,7 @@ Face, so it needs network access. The app then serves them itself.
 
 ## With private sync
 
-Sync needs the app built with `VITE_ERGSCAN_SYNC=true` and the sync server in
+Sync needs the app built with `VITE_N_ERGSNAP_SYNC=true` and the sync server in
 `server/` on the same origin under `/api/sync/`. The server is a small Node.js
 API that stores one encrypted history snapshot per vault in SQLite. It never
 sees workouts in plain text.
@@ -42,7 +42,7 @@ on one origin. The database lives in a named volume.
 ### Coolify
 
 `docker-compose.yaml` is the same stack prepared for Coolify: it binds no host
-ports, has health checks, and keeps the database in the `ergscan-sync-data`
+ports, has health checks, and keeps the database in the `n-ergsnap-sync-data`
 volume.
 
 1. Create or switch the application to the **Docker Compose** build pack with
@@ -55,12 +55,12 @@ volume.
 
 | Variable | Default | Purpose |
 | --- | --- | --- |
-| `ERGSCAN_SYNC_PORT` | `8787` | Port the server listens on |
-| `ERGSCAN_SYNC_HOST` | `127.0.0.1` | Bind address; the Compose files use `0.0.0.0` |
-| `ERGSCAN_SYNC_DB` | `ergscan-sync.sqlite` | SQLite file path; the Compose files use `/data/history.sqlite` |
-| `ERGSCAN_SYNC_MAX_BYTES` | `1073741824` (1 GiB) | Total size of all stored snapshots; uploads past it get 507 |
-| `ERGSCAN_SYNC_CHECK_USED_PERCENT` | `80` | Storage check: report stored snapshots above this share of the total |
-| `ERGSCAN_SYNC_CHECK_NEW_VAULTS` | `10` | Storage check: report more vaults than this created in 24 hours |
+| `N_ERGSNAP_SYNC_PORT` | `8787` | Port the server listens on |
+| `N_ERGSNAP_SYNC_HOST` | `127.0.0.1` | Bind address; the Compose files use `0.0.0.0` |
+| `N_ERGSNAP_SYNC_DB` | `n-ergsnap-sync.sqlite` | SQLite file path; the Compose files use `/data/history.sqlite` |
+| `N_ERGSNAP_SYNC_MAX_BYTES` | `1073741824` (1 GiB) | Total size of all stored snapshots; uploads past it get 507 |
+| `N_ERGSNAP_SYNC_CHECK_USED_PERCENT` | `80` | Storage check: report stored snapshots above this share of the total |
+| `N_ERGSNAP_SYNC_CHECK_NEW_VAULTS` | `10` | Storage check: report more vaults than this created in 24 hours |
 
 ## Security headers
 
@@ -113,7 +113,7 @@ Rootless Docker and Docker's userland proxy make every published-port client
 look like the network gateway, so only publish the port on `127.0.0.1` behind
 a proxy, as `compose.sync.yml` does.
 
-**Storage cap.** `ERGSCAN_SYNC_MAX_BYTES` caps the total of all stored
+**Storage cap.** `N_ERGSNAP_SYNC_MAX_BYTES` caps the total of all stored
 snapshots. Past it, uploads get 507 and the app shows that the server is busy,
 keeping changes on the device. Size it for your users: with a watch heart-rate
 series, one workout is about 15 KiB.
@@ -121,12 +121,12 @@ series, one workout is about 15 KiB.
 **Storage check.** `npm run sync:check` in the sync container looks for abuse
 and exits with 1, printing one line per problem, when:
 
-- stored snapshots pass `ERGSCAN_SYNC_CHECK_USED_PERCENT` of the cap,
-- more than `ERGSCAN_SYNC_CHECK_NEW_VAULTS` vaults were created in 24 hours, or
+- stored snapshots pass `N_ERGSNAP_SYNC_CHECK_USED_PERCENT` of the cap,
+- more than `N_ERGSNAP_SYNC_CHECK_NEW_VAULTS` vaults were created in 24 hours, or
 - an upload was refused in the last 24 hours because the server was full.
 
 It exits with 0 and a one-line summary when all is clear, and 2 when it can't
-run (no database at `ERGSCAN_SYNC_DB`, or an invalid setting). Run it on a
+run (no database at `N_ERGSNAP_SYNC_DB`, or an invalid setting). Run it on a
 schedule and alert on failure:
 
 - **Coolify:** add a scheduled task on the `sync` service with the command

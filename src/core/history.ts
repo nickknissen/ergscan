@@ -9,7 +9,7 @@ export interface HistoryEntry {
 
 export type HistoryStorage = Pick<Storage, 'getItem' | 'setItem'>;
 
-export const HISTORY_KEY = 'ergscan.history';
+export const HISTORY_KEY = 'n-ergsnap.history';
 
 export function loadHistory(storage: Pick<Storage, 'getItem'>): HistoryEntry[] {
   let parsed: unknown;

@@ -5,11 +5,13 @@ import type { Accent, Theme } from '@nickknissen/m3-vue/ui/theme';
 export type { Accent, ListPane, Theme };
 export { applyTheme, THEMES } from '@nickknissen/m3-vue/ui/theme';
 
-export const THEME_KEY = 'ergscan.theme';
-export const ACCENT_KEY = 'ergscan.accent';
-const APP_PREFIX = 'ergscan.';
+export const THEME_KEY = 'n-ergsnap.theme';
+export const ACCENT_KEY = 'n-ergsnap.accent';
+const APP_PREFIX = 'n-ergsnap.';
+/** The prefix under the app's old name, ErgScan. */
+const OLD_PREFIX = 'ergscan.';
 
-/** The light/dark choice and accent colour, kept under ErgScan's keys by m3-vue/ui/theme. */
+/** The light/dark choice and accent colour, kept under the app's keys by m3-vue/ui/theme. */
 export function loadAccent(storage: Pick<Storage, 'getItem'> | null): Accent {
   return theme.loadAccent(storage, ACCENT_KEY);
 }
@@ -26,7 +28,7 @@ export function saveTheme(storage: Pick<Storage, 'setItem' | 'removeItem'>, valu
   theme.saveTheme(storage, THEME_KEY, value);
 }
 
-export const HIDE_INTRO_KEY = 'ergscan.hideIntro';
+export const HIDE_INTRO_KEY = 'n-ergsnap.hideIntro';
 
 export function loadIntroHidden(storage: Pick<Storage, 'getItem'> | null): boolean {
   return storage?.getItem(HIDE_INTRO_KEY) === '1';
@@ -42,7 +44,7 @@ export function saveIntroHidden(storage: Pick<Storage, 'setItem' | 'removeItem'>
 }
 
 /** The history list beside the open screen on wide windows (m3-vue's MdListDetail): its width and whether it's hidden. */
-export const LIST_PANE_KEY = 'ergscan.listPane';
+export const LIST_PANE_KEY = 'n-ergsnap.listPane';
 export const LIST_WIDTH: ListWidth = { min: 240, max: 480, initial: 340 };
 
 export function loadListPane(storage: Pick<Storage, 'getItem'> | null): ListPane {
@@ -53,8 +55,8 @@ export function saveListPane(storage: Pick<Storage, 'setItem' | 'removeItem'>, p
   savePane(storage, LIST_PANE_KEY, pane, LIST_WIDTH);
 }
 
-export const MAX_HR_KEY = 'ergscan.maxHr';
-export const AGE_KEY = 'ergscan.age';
+export const MAX_HR_KEY = 'n-ergsnap.maxHr';
+export const AGE_KEY = 'n-ergsnap.age';
 
 export interface HeartRateSettings {
   measuredMax: number | null;
@@ -97,11 +99,28 @@ export function estimatedMaxHeartRate(age: number): number | null {
   return age >= 220 ? null : 220 - age;
 }
 
-export function clearAppData(storage: Pick<Storage, 'length' | 'key' | 'removeItem'>): void {
+function keysStartingWith(storage: Pick<Storage, 'length' | 'key'>, prefix: string): string[] {
   const keys: string[] = [];
   for (let i = 0; i < storage.length; i++) {
     const key = storage.key(i);
-    if (key?.startsWith(APP_PREFIX)) keys.push(key);
+    if (key?.startsWith(prefix)) keys.push(key);
   }
-  for (const key of keys) storage.removeItem(key);
+  return keys;
+}
+
+export function clearAppData(storage: Pick<Storage, 'length' | 'key' | 'removeItem'>): void {
+  for (const key of keysStartingWith(storage, APP_PREFIX)) storage.removeItem(key);
+}
+
+/**
+ * Moves what was stored under the app's old name, ErgScan, to the new keys. A value already under
+ * the new key wins. Runs on every start; remove it once every device has run it.
+ */
+export function moveOldKeys(storage: Pick<Storage, 'length' | 'key' | 'getItem' | 'setItem' | 'removeItem'>): void {
+  for (const key of keysStartingWith(storage, OLD_PREFIX)) {
+    const value = storage.getItem(key);
+    const renamed = APP_PREFIX + key.slice(OLD_PREFIX.length);
+    if (value !== null && storage.getItem(renamed) === null) storage.setItem(renamed, value);
+    storage.removeItem(key);
+  }
 }

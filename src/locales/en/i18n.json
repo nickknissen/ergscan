@@ -1,6 +1,6 @@
 {
   "app": {
-    "title": "ErgScan",
+    "title": "n:ergsnap",
     "tagline": "Scan your Concept2 PM3/PM4/PM5 results and export a FIT file"
   },
   "capture": {
@@ -42,7 +42,7 @@
         "logCardNote": "If a LogCard is in the monitor, the workout is saved on the card instead: open LogCard Menu › List by Date › 🔍 from the Welcome screen."
       }
     },
-    "intro": "ErgScan reads the results table with the total and the splits. Follow these steps on the monitor so that table is what you photograph.",
+    "intro": "n:ergsnap reads the results table with the total and the splits. Follow these steps on the monitor so that table is what you photograph.",
     "setup": {
       "title": "Start a workout",
       "body": "Pick a set distance or set time workout so the result is split into parts. Just Row also works: start rowing from the main menu.",
@@ -213,12 +213,12 @@
     "export": "Export history",
     "exportDetail": "No saved workouts to export | Saves your workout to a file you can restore later | Saves your {count} workouts to a file you can restore later",
     "exported": "Saved {name}. Keep it somewhere outside this browser.",
-    "backupFileType": "ErgScan history",
+    "backupFileType": "n:ergsnap history",
     "restore": "Restore from file",
     "restoreDetail": "Adds the workouts from an exported file. Workouts already here are kept as they are",
     "restored": "No workouts were added. | Added 1 workout. | Added {count} workouts.",
     "restoreSkipped": "1 was skipped because it's already here or was deleted. | {count} were skipped because they're already here or were deleted.",
-    "restoreInvalid": "That file isn't an ErgScan history export, or it's damaged. Nothing was changed.",
+    "restoreInvalid": "That file isn't an n:ergsnap history export, or it's damaged. Nothing was changed.",
     "clear": "Clear data",
     "clearDetail": "No saved workouts. Resets the theme, intro and heart rate, and shows the guide again | Deletes 1 saved workout, resets the theme, intro and heart rate, and shows the guide again | Deletes {count} saved workouts, resets the theme, intro and heart rate, and shows the guide again"
   },
@@ -261,7 +261,7 @@
     "inviteExpired": "The pairing code expired. Create a new one to link.",
     "qrFailed": "No pairing QR code was found in the image. Try again or paste the pairing code.",
     "needLinked": "Open the code on a device that already has sync enabled.",
-    "storageFailed": "ErgScan couldn’t access workout storage. Your unsaved edits are still in the editor. Try again after checking available browser storage.",
+    "storageFailed": "n:ergsnap couldn’t access workout storage. Your unsaved edits are still in the editor. Try again after checking available browser storage.",
     "conflict": "Copy from a concurrent edit",
     "deletedEdit": "This workout was deleted on another device. You can still export the edits in this editor.",
     "pending": "1 change saved on this device | {count} changes saved on this device",
@@ -335,7 +335,7 @@
     }
   },
   "update": {
-    "available": "A new version of ErgScan is available.",
+    "available": "A new version of n:ergsnap is available.",
     "reload": "Reload"
   },
   "drop": {

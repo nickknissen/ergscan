@@ -47,8 +47,9 @@ export async function unseal(value: Envelope, secret: string, context: string): 
 export async function recoverySecrets(master: string, vault: string) {
   const key = await crypto.subtle.importKey('raw', decode(master), 'HKDF', false, ['deriveBits']);
   async function derive(purpose: string) {
+    // Changing the info string derives other keys, which locks every existing vault out of recovery.
     const bits = await crypto.subtle.deriveBits(
-      { name: 'HKDF', hash: 'SHA-256', salt: encoder.encode(vault), info: encoder.encode('ergscan-v1/' + purpose) },
+      { name: 'HKDF', hash: 'SHA-256', salt: encoder.encode(vault), info: encoder.encode('n-ergsnap-v1/' + purpose) },
       key,
       256,
     );

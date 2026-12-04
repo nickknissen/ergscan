@@ -1,6 +1,8 @@
 import { parseEntry, type HistoryEntry } from './history';
 
-const FORMAT = 'ergscan-history';
+const FORMAT = 'n-ergsnap-history';
+/** Backups made under the app's old name, ErgScan, which restore the same way. */
+const OLD_FORMAT = 'ergscan-history';
 const VERSION = 1;
 /** Far above any real history (a workout is a few kilobytes), so a wrong file fails fast instead of hanging. */
 export const MAX_BACKUP_BYTES = 32 * 1024 * 1024;
@@ -19,7 +21,7 @@ export function historyBackup(entries: readonly HistoryEntry[], exportedAt: Date
 
 export function backupFileName(exportedAt: Date): string {
   const pad = (value: number) => String(value).padStart(2, '0');
-  return `ergscan-history-${exportedAt.getFullYear()}${pad(exportedAt.getMonth() + 1)}${pad(exportedAt.getDate())}.json`;
+  return `n-ergsnap-history-${exportedAt.getFullYear()}${pad(exportedAt.getMonth() + 1)}${pad(exportedAt.getDate())}.json`;
 }
 
 /**
@@ -34,8 +36,8 @@ export function parseHistoryBackup(text: string): HistoryEntry[] {
     throw new BackupError('Not JSON');
   }
   const backup = value as { format?: unknown; version?: unknown; workouts?: unknown } | null;
-  if (backup?.format !== FORMAT || backup.version !== VERSION || !Array.isArray(backup.workouts)) {
-    throw new BackupError('Not an ErgScan history backup');
+  if ((backup?.format !== FORMAT && backup?.format !== OLD_FORMAT) || backup.version !== VERSION || !Array.isArray(backup.workouts)) {
+    throw new BackupError('Not an n:ergsnap history backup');
   }
   return backup.workouts.map((item: unknown) => {
     const entry = parseEntry(item);

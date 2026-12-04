@@ -14,7 +14,8 @@ taken from [README](../../README.md), [features](../features.md) and
 notes are kept outside the repository. "Static analysis" below refers to them.
 
 To avoid confusion, this document calls the store app **"ErgScan (store app)"**
-and ours **ErgScan**.
+and ours **ErgScan**. Ours has since been renamed **n:ergsnap** because of the
+name clash in R4; the text below keeps the names it was written with.
 
 ## Comparison at a glance
 
@@ -747,7 +748,7 @@ High impact, low effort.
 
 - **Name:** ErgScan shares its name with a store app (1K+ Play downloads,
   premium, cloud). The README disclaimer helps, but searches will land on the
-  wrong app.
+  wrong app. Done in December 2026: the app is now n:ergsnap.
 - **Options:**
   - A distinguishing tagline in the title, e.g. "ErgScan, free and open
     source".

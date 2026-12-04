@@ -1,4 +1,4 @@
-# ErgScan
+# n:ergsnap
 
 Reads a photo of a Concept2 PM5 results screen into a workout, and keeps a history of workouts to review and compare.
 

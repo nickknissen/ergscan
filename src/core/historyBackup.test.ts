@@ -38,23 +38,29 @@ describe('history backup', () => {
     expect(parseHistoryBackup(historyBackup([], new Date()))).toEqual([]);
   });
 
+  it('restores a backup made under the old name', () => {
+    const backup = JSON.parse(historyBackup([entry('a')], new Date())) as { format: string };
+    expect(backup.format).toBe('n-ergsnap-history');
+    expect(parseHistoryBackup(JSON.stringify({ ...backup, format: 'ergscan-history' }))).toEqual([entry('a')]);
+  });
+
   it.each([
     ['text that is not JSON', 'hello'],
     ['JSON null', 'null'],
     ['a bare array of workouts', JSON.stringify([entry('a')])],
     ['another format', JSON.stringify({ format: 'other', version: 1, workouts: [] })],
-    ['a newer version', JSON.stringify({ format: 'ergscan-history', version: 2, workouts: [] })],
-    ['a backup without workouts', JSON.stringify({ format: 'ergscan-history', version: 1 })],
+    ['a newer version', JSON.stringify({ format: 'n-ergsnap-history', version: 2, workouts: [] })],
+    ['a backup without workouts', JSON.stringify({ format: 'n-ergsnap-history', version: 1 })],
   ])('rejects %s', (_, text) => {
     expect(() => parseHistoryBackup(text)).toThrow(BackupError);
   });
 
   it('rejects the whole file when one workout is unreadable', () => {
-    const text = JSON.stringify({ format: 'ergscan-history', version: 1, workouts: [entry('a'), { id: 'b' }] });
+    const text = JSON.stringify({ format: 'n-ergsnap-history', version: 1, workouts: [entry('a'), { id: 'b' }] });
     expect(() => parseHistoryBackup(text)).toThrow(BackupError);
   });
 
   it('names the file after the local export date', () => {
-    expect(backupFileName(new Date(2026, 0, 5, 23, 30))).toBe('ergscan-history-20260105.json');
+    expect(backupFileName(new Date(2026, 0, 5, 23, 30))).toBe('n-ergsnap-history-20260105.json');
   });
 });

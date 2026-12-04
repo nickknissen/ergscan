@@ -17,7 +17,7 @@ import { approvalUrl, historyLoader, link, readLinked, saveLinked } from './loca
 import { createMcpServer } from './server';
 
 const sqlite = Boolean(process.getBuiltinModule?.('node:sqlite'));
-const prefix = 'ergscan-sync-v1';
+const prefix = 'n-ergsnap-sync-v1';
 
 let origin = '';
 let close = () => {};
@@ -89,7 +89,7 @@ it.skipIf(!sqlite)('links like a new device, answers from the decrypted history,
   expect(device.vault).toBe(phone.vault);
   expect(device.key).toBe(phone.key);
 
-  const dir = await mkdtemp(join(tmpdir(), 'ergscan-mcp-'));
+  const dir = await mkdtemp(join(tmpdir(), 'n-ergsnap-mcp-'));
   try {
     const path = join(dir, 'config', 'device.json');
     await saveLinked(path, { server: origin, device });

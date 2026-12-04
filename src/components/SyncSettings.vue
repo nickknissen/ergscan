@@ -316,7 +316,7 @@ onBeforeUnmount(() => {
             <a
               class="button tonal tappable"
               :href="'data:text/plain;charset=utf-8,' + encodeURIComponent(recoveryKey)"
-              download="ergscan-recovery.txt"
+              download="n-ergsnap-recovery.txt"
             ><MdIcon name="download" />{{ t('sync.downloadRecovery') }}</a>
           </div>
         </div>

@@ -5,7 +5,7 @@
 ## How do I get a Concept2 rowing workout into Strava without ErgData?
 
 Take a photo of the PM5, PM4 or PM3 results screen after the workout, check the
-splits in ErgScan, and share or download the FIT file. Upload that file to
+splits in n:ergsnap, and share or download the FIT file. Upload that file to
 Strava, Garmin Connect or intervals.icu. Each split keeps its distance, pace,
 stroke rate, power and heart rate.
 
@@ -19,9 +19,9 @@ The in-app guide shows where to find it.
 ## My watch recorded the session too. Can I get its heart rate into the workout?
 
 Yes. In Garmin Connect on the web, open the watch activity, choose the gear
-menu and Export Original, then in ErgScan open the workout's ⋮ menu and pick
+menu and Export Original, then in n:ergsnap open the workout's ⋮ menu and pick
 Add heart rate from watch. Choose the ZIP you downloaded, or a FIT file from
-any watch. ErgScan lines the recording up with the splits, fills in each
+any watch. n:ergsnap lines the recording up with the splits, fills in each
 split's heart rate, and puts the full heart rate graph in the exported FIT
 file. Once you upload that file you can delete the watch's own activity, so the
 session isn't counted twice.
@@ -38,7 +38,7 @@ iPhone, Android and desktop.
 
 ## Do I need to install an app?
 
-No. ErgScan is a progressive web app that runs in the browser. You can add it
+No. n:ergsnap is a progressive web app that runs in the browser. You can add it
 to the home screen and use it offline.
 
 ## Can I see my workouts on several devices?
@@ -51,7 +51,7 @@ history.
 
 They live in your browser, so clearing site data deletes them, and Safari on
 iPhone and iPad deletes the data of a site you haven't opened for seven days
-unless it was added to the home screen. To keep them safe, add ErgScan to the
+unless it was added to the home screen. To keep them safe, add n:ergsnap to the
 home screen, turn on [private sync](private-sync.md), or use **Settings →
 Export history** now and then and keep the file somewhere else. **Restore from
 file** brings the workouts back in any browser. The FIT files you upload to

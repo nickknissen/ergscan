@@ -23,7 +23,7 @@ export interface Invite {
   expires: number;
 }
 
-const prefix = 'ergscan-sync-v1';
+const prefix = 'n-ergsnap-sync-v1';
 const secretPattern = /^[\w-]{43}$/;
 
 function code(kind: string, id: string, secret: string) {
@@ -48,7 +48,7 @@ function validatedKey(value: unknown): string {
 
 /**
  * Requests go to the page's own origin. Code running outside the app, like the local MCP server,
- * passes the origin of the deployment instead, e.g. "https://ergscan.example".
+ * passes the origin of the deployment instead, e.g. "https://n-ergsnap.example".
  */
 async function request(
   path: string,
@@ -189,5 +189,5 @@ async function exchange(store: HistoryStore) {
 
 export function syncHistory(store: HistoryStore) {
   return navigator.locks ?
-    navigator.locks.request('ergscan-sync', () => exchange(store)) : exchange(store);
+    navigator.locks.request('n-ergsnap-sync',() => exchange(store)) : exchange(store);
 }

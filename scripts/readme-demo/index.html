@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>ErgScan demo</title>
+<title>n:ergsnap demo</title>
 <style>
   @font-face {
     font-family: 'Roboto Flex';
@@ -80,7 +80,7 @@
   #ripple { border-radius: 50%; background: rgba(255, 255, 255, .9); }
 
   #fit {
-    width: 270px; height: 64px; border-radius: 16px; padding: 0 16px; display: flex; align-items: center; gap: 14px;
+    width: max-content; min-width: 270px; white-space: nowrap; height: 64px; border-radius: 16px; padding: 0 16px; display: flex; align-items: center; gap: 14px;
     background: var(--primary-container); color: var(--on-primary-container); box-shadow: 0 14px 40px rgba(0, 0, 0, .45);
     transform-origin: 0 0; font-size: 15px; font-weight: 600;
   }
@@ -95,12 +95,12 @@
 </head>
 <body>
 <div id="stage">
-  <div id="brand" class="abs"><img src="../../public/icon.svg" alt="">ErgScan</div>
+  <div id="brand" class="abs"><img src="../../public/icon.svg" alt="">n:ergsnap</div>
 
   <div class="caption abs" id="cap0">
     <div class="kicker">Concept2 PM5 &amp; PM4</div>
     <div class="headline">Finished your row?</div>
-    <div class="sub">ErgScan turns a photo of the results screen into a workout file.</div>
+    <div class="sub">n:ergsnap turns a photo of the results screen into a workout file.</div>
   </div>
   <div class="caption abs" id="cap1">
     <div class="kicker">1 &middot; Scan</div>
@@ -129,7 +129,7 @@
 
   <div id="fit" class="abs">
     <svg width="34" height="40" viewBox="0 0 34 40"><path d="M3 3h19l9 9v25H3z" fill="#d8e2ff"/><path d="M22 3v9h9" fill="#aec6ff"/><text x="17" y="31" text-anchor="middle" font-family="Roboto Flex, sans-serif" font-size="10" font-weight="800" fill="#00439a">FIT</text></svg>
-    <div>ergscan-20261110-1200.fit<small>Indoor rowing &middot; 8 &times; 500 m &middot; 4000 m</small></div>
+    <div>n-ergsnap-20261110-1200.fit<small>Indoor rowing &middot; 8 &times; 500 m &middot; 4000 m</small></div>
   </div>
   <div class="chip abs" id="chip0"><b>&#10003;</b>Strava</div>
   <div class="chip abs" id="chip1"><b>&#10003;</b>Garmin Connect</div>

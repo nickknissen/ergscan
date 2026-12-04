@@ -8,7 +8,7 @@
  * Android names its cameras "camera 0, facing back" and so on, and none so far zooms below 1×.
  */
 
-export const LENSES_KEY = 'ergscan.cameraLenses';
+export const LENSES_KEY = 'n-ergsnap.cameraLenses';
 
 /** One camera as found when opened. `key` is its label, which stays the same between visits where ids may not. */
 export interface CameraLens {

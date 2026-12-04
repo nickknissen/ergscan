@@ -61,7 +61,7 @@ async function reportAll() {
 
 async function shareReport() {
   try {
-    if (navigator.share) await navigator.share({ title: 'ErgScan camera', text: report.value });
+    if (navigator.share) await navigator.share({ title: 'n:ergsnap camera', text: report.value });
     else await navigator.clipboard.writeText(report.value);
   } catch {
     // Cancelled share sheet: the text is still on screen to select.
