@@ -52,6 +52,12 @@
 - Name workouts and add notes; both are written into the FIT file.
 - Rate how you felt, from weary to beaming. The face shows in the history list
   and goes into the FIT file as the session's workout feel.
+- Report a wrong reading from the review screen's menu, while the photo is
+  still open: n:ergsnap makes a ZIP file with the photo, the text it recognized,
+  what it read and the values in the table after your corrections, to attach
+  to an issue on GitHub. The photo's location is removed, and the workout's
+  name, notes, feeling and watch heart rate are left out. The app sends
+  nothing itself.
 
 ## Exporting
 

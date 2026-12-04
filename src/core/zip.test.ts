@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isZip, readZipEntry } from './zip';
+import { crc32, isZip, readZipEntry, writeZip } from './zip';
 
 async function deflate(data: Uint8Array): Promise<Uint8Array> {
   const stream = new Blob([data.slice()]).stream().pipeThrough(new CompressionStream('deflate-raw'));
@@ -91,5 +91,42 @@ describe('readZipEntry', () => {
   it('rejects data that is not a ZIP archive', async () => {
     expect(isZip(bytes('.FIT'))).toBe(false);
     await expect(readZipEntry(bytes('just some bytes, no archive here'), fitName)).rejects.toThrow('Not a ZIP');
+  });
+});
+
+describe('writeZip', () => {
+  const modified = new Date(2026, 11, 3, 21, 5, 42);
+
+  it('writes stored entries the reader gets back', async () => {
+    const photo = new Uint8Array([0xff, 0xd8, 0xff, 0xe0, 1, 2, 3, 0xff, 0xd9]);
+    const archive = writeZip([
+      { name: 'photo-1.jpg', data: photo },
+      { name: 'report.json', data: bytes('{"ok":true}') },
+    ], modified);
+    expect(isZip(archive)).toBe(true);
+    expect(await readZipEntry(archive, (name) => name === 'photo-1.jpg')).toEqual(photo);
+    expect(text(await readZipEntry(archive, (name) => name === 'report.json'))).toBe('{"ok":true}');
+  });
+
+  it('records each entry with its CRC-32, size and local date and time', () => {
+    const archive = writeZip([{ name: 'a.txt', data: bytes('123456789') }], modified);
+    const view = new DataView(archive.buffer);
+    expect(view.getUint32(14, true)).toBe(0xcbf43926);
+    expect(view.getUint32(18, true)).toBe(9);
+    expect(view.getUint16(10, true)).toBe((21 << 11) | (5 << 5) | 21);
+    expect(view.getUint16(12, true)).toBe((46 << 9) | (12 << 5) | 3);
+  });
+
+  it('writes an empty archive that still has its directory', () => {
+    const archive = writeZip([], modified);
+    expect(archive).toHaveLength(22);
+    expect(new DataView(archive.buffer).getUint32(0, true)).toBe(0x06054b50);
+  });
+});
+
+describe('crc32', () => {
+  it('matches the standard check value', () => {
+    expect(crc32(bytes('123456789'))).toBe(0xcbf43926);
+    expect(crc32(new Uint8Array())).toBe(0);
   });
 });

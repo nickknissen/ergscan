@@ -42,7 +42,8 @@ exporting.
 ## Privacy
 
 Photos and text recognition never leave your device, and workouts are saved in
-your browser. No ads, accounts or tracking. If you turn on
+your browser. No ads, accounts or tracking. Reporting a wrong reading makes a
+file for you to send yourself, with the photo's location removed. If you turn on
 [private sync](docs/private-sync.md), your history is encrypted on the device
 before it is sent.
 

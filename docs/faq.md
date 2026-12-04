@@ -57,6 +57,15 @@ Export history** now and then and keep the file somewhere else. **Restore from
 file** brings the workouts back in any browser. The FIT files you upload to
 Strava or Garmin Connect are a copy too.
 
+## n:ergsnap read my photo wrong. How do I report it?
+
+Correct the review table so it shows what the monitor shows, then choose
+**Report wrong reading** in the review screen's menu. n:ergsnap makes a ZIP file
+with the photo, the text it recognized and the values in the table, and offers
+to open a new issue on GitHub to attach it to. The photo's location is removed
+first, and the app sends nothing itself. The option is there until you leave
+the workout, since photos aren't kept in your history.
+
 ## Is it free?
 
 Yes, free and open source under the MIT license, with no ads, accounts or

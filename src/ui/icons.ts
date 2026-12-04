@@ -19,6 +19,7 @@ import doNotDisturbOn from '@material-symbols/svg-400/rounded/do_not_disturb_on.
 import devices from '@material-symbols/svg-400/rounded/devices.svg?raw';
 import download from '@material-symbols/svg-400/rounded/download.svg?raw';
 import edit from '@material-symbols/svg-400/rounded/edit.svg?raw';
+import flag from '@material-symbols/svg-400/rounded/flag.svg?raw';
 import historyFill from '@material-symbols/svg-400/rounded/history-fill.svg?raw';
 import history from '@material-symbols/svg-400/rounded/history.svg?raw';
 import key from '@material-symbols/svg-400/rounded/key.svg?raw';
@@ -81,6 +82,7 @@ export const ICONS = {
   document_scanner: icon(documentScanner, documentScannerFill),
   download: icon(download),
   edit: icon(edit),
+  flag: icon(flag),
   history: icon(history, historyFill),
   key: icon(key),
   keyboard_arrow_down: icon(keyboardArrowDown),
