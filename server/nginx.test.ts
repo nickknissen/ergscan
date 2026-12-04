@@ -77,7 +77,7 @@ describe('web nginx config', () => {
     expect(zones.get('n_ergsnap_sync_access')?.rate).toBe('30r/m');
     // Keyed on a map that is empty for anything but POST, so deleting a vault or reading history never counts.
     const key = /map \$request_method (\$\w+) \{([^}]*)\}/.exec(limits);
-    expect(key?.[2]?.replace(/\s+/g, ' ').trim()).toBe('default ""; POST $binary_remote_addr;');
+    expect(key?.[2]?.replace(/\s+/g, ' ').trim()).toBe('default ""; POST $n_ergsnap_client_addr;');
     for (const zone of zones.values()) expect(zone.key).toBe(key?.[1]);
     // Each limited location still reaches the sync server, and refused requests are 429s the client understands.
     for (const name of limited.keys()) expect(sync.find((block) => block.name === name)?.body).toContain('proxy_pass http://sync:8787;');
@@ -89,6 +89,19 @@ describe('web nginx config', () => {
     expect([...limits.matchAll(/^set_real_ip_from (\S+);/gm)].map((match) => match[1])).toEqual(['10.0.0.0/8', '172.16.0.0/12']);
     expect(limits).toMatch(/^real_ip_header X-Forwarded-For;/m);
     expect(limits).toMatch(/^real_ip_recursive on;/m);
+  });
+
+  // Cloudflare Workers send from Cloudflare's ranges, so trusting them for X-Forwarded-For lets a Worker name any address.
+  it('takes CF-Connecting-IP only from a Cloudflare edge, and limits and logs by that client', () => {
+    const limits = read('./nginx-sync-limits.conf');
+    const edges = blocks(limits).find((block) => block.name === 'geo $n_ergsnap_via_cloudflare')?.body;
+    expect(edges).toContain('default 0;');
+    expect(edges).toContain('173.245.48.0/20 1;');
+    expect(edges).toContain('2400:cb00::/32 1;');
+    const client = blocks(limits).find((block) => block.name === 'map "$n_ergsnap_via_cloudflare:$http_cf_connecting_ip" $n_ergsnap_client_addr')?.body;
+    expect(client).toContain('default $remote_addr;');
+    expect(client).toContain('"~^1:(?<n_ergsnap_cf_client>.+)$" $n_ergsnap_cf_client;');
+    expect(read('./nginx-sync.conf')).toMatch(/^access_log \S+ n_ergsnap_client;/m);
   });
 
   it('allows no inline scripts, inline styles or eval, only the WASM compile OCR needs', () => {

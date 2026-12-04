@@ -109,6 +109,12 @@ containers and so the network Coolify's Traefik connects from. Narrow these
 `set_real_ip_from` lines in `server/nginx-sync-limits.conf` to your proxy's
 network. Anyone who can reach the `web` container from a trusted network can
 set the header and choose their address, which skips the per-address limits.
+Behind Cloudflare, the address the proxy saw is a Cloudflare edge shared by
+many users, so when it is in Cloudflare's published ranges the limits and the
+access log use `CF-Connecting-IP` instead. Don't add those ranges to
+`set_real_ip_from`: requests from Cloudflare Workers come from them, so nginx
+would believe the `X-Forwarded-For` a Worker wrote. If Cloudflare changes its ranges,
+update the `geo` block in the same file.
 Rootless Docker and Docker's userland proxy make every published-port client
 look like the network gateway, so only publish the port on `127.0.0.1` behind
 a proxy, as `compose.sync.yml` does.
